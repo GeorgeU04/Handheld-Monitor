@@ -7,6 +7,15 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#define PI 3.14159265358979323846
+
+enum orientation {
+  ROTATE_NONE = 0,
+  ROTATE_90 = 90,
+  ROTATE_180 = 180,
+  ROTATE_270 = 270
+};
+
 void writeString(const struct ST7789 *screen, const uint8_t *str,
                  const struct font *font, uint16_t x, uint16_t y,
                  uint16_t color);
@@ -26,9 +35,10 @@ void drawVerticalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
                       uint16_t length, uint16_t color);
 void setBackgroundColor(const struct ST7789 *screen, uint16_t backgroundColor);
 
-void drawCylinder(const struct ST7789 *screen, uint16_t x, uint16_t y,
-                  uint16_t length, uint16_t height, uint16_t color,
-                  size_t maxValue);
+void drawBar(const struct ST7789 *screen, uint16_t x, uint16_t y,
+             uint16_t length, uint16_t height, uint16_t color);
 
+void drawHalfCircle(const struct ST7789 *screen, uint16_t x, uint16_t y,
+                    uint16_t r, uint16_t color, enum orientation orient);
 extern uint16_t currentBackgroundColor;
 #endif // !GRAPHICS_H

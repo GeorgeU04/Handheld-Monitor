@@ -1,9 +1,14 @@
 #include "graphics.h"
 #include "SPI.h"
 #include "ST7789.h"
+#include <math.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+
+// TODO: Make shapes return objects so they can be edited after creation,
+// specifically for bar to fill it when loading or showing temp
+// Also create structs for them to be easily manipulated
 
 uint16_t currentBackgroundColor =
     ST77XX_WHITE; // White is default background color
@@ -67,6 +72,7 @@ void drawVerticalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
     SPI1Transfer((uint8_t)(color >> 8)); // Send high byte
     SPI1Transfer((uint8_t)color);        // Send low byte
   }
+  screen->CSPort->BSRR = (1 << screen->CSPin);
 }
 
 void drawHorizontalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
@@ -79,17 +85,33 @@ void drawHorizontalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
     SPI1Transfer((uint8_t)(color >> 8)); // Send high byte
     SPI1Transfer((uint8_t)color);        // Send low byte
   }
+  screen->CSPort->BSRR = (1 << screen->CSPin);
 }
 
-void drawVerticalHalfCircle(const struct ST7789 *screen, uint16_t x, uint16_t y,
-                            uint16_t r, uint16_t color);
+void drawHalfCircle(const struct ST7789 *screen, uint16_t x, uint16_t y,
+                    uint16_t r, uint16_t color, enum orientation orient) {
+  uint16_t tempX = 0;
+  uint16_t tempY = 0;
+  for (size_t i = orient; i < orient + 180; i++) {
+    tempX = r * cos(i * (PI / 180)) + x;
+    tempY = r * sin(i * (PI / 180)) + y;
+    setCursorPosition(screen, tempX, tempY);
+    writeCommand(screen, ST77XX_RAMWR);
+    screen->CSPort->BSRR = (1 << screen->CSPin << 16);
+    screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
+    SPI1Transfer((uint8_t)(color >> 8));         // Send high byte
+    SPI1Transfer((uint8_t)color);                // Send low byte
+  }
+  screen->CSPort->BSRR = (1 << screen->CSPin);
+}
 
-void drawCylinder(const struct ST7789 *screen, uint16_t x, uint16_t y,
-                  uint16_t length, uint16_t height, uint16_t color,
-                  size_t maxValue) {
-  (void)maxValue;
+void drawBar(const struct ST7789 *screen, uint16_t x, uint16_t y,
+             uint16_t length, uint16_t height, uint16_t color) {
   drawHorizontalLine(screen, x, y, length - 1, color);
   drawHorizontalLine(screen, x, y + height - 1, length - 1, color);
+  drawHalfCircle(screen, x, y + height / 2, height / 2, color, ROTATE_90);
+  drawHalfCircle(screen, x + length - 1, y + height / 2, height / 2, color,
+                 ROTATE_270);
   screen->CSPort->BSRR = (1 << screen->CSPin);
 }
 
