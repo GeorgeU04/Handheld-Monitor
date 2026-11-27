@@ -177,15 +177,17 @@ int main(void) {
 
   struct BME280 sensor = {0};
   struct ST7789 screen = {0};
+  struct rectangle rect = {0};
   initST7789Screen(&screen, GPIOA, 11, GPIOA, 8, GPIOB, 1);
   ST7789setup(&screen);
   initBME280(&sensor, GPIOB, 0);
   setBackgroundColor(&screen, ST77XX_BLACK);
   uint8_t buffer[128];
   // drawBitmap(&screen, 0, 0, CLOUD_WIDTH, CLOUD_HEIGHT, peteBitmap);
-  // drawRectangle(&screen, 0, 0, 140, 140, false, ST77XX_CYAN);
-  drawBar(&screen, 20, 260, 80, 10, ST77XX_CYAN);
-  // drawHalfCircle(&screen, 100, 100, 20, ST77XX_CYAN, ROTATE_90);
+  rect = drawRectangle(&screen, 0, 0, 140, 140, false, ST77XX_CYAN);
+  fillRectangle(&screen, &rect, ST77XX_CYAN);
+  //  drawBar(&screen, 20, 260, 80, 10, ST77XX_CYAN);
+  //  drawHalfCircle(&screen, 100, 100, 20, ST77XX_CYAN, ROTATE_90);
   while (1) {
     readWeatherData(&sensor);
     snprintf((char *)buffer, sizeof(buffer), "%.02f C\r\n",
