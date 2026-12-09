@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-void SPI1init(void) {
+void SPI1Init(void) {
   RCC->APB2ENR |= RCC_APB2ENR_SPI1EN; // Enable SPI1
   SPI1->CR1 &= ~SPI_CR1_BIDIMODE;     // Enable 2 line unidirectional data mode
   SPI1->CR1 &= ~SPI_CR1_RXONLY;       // Enable full duplex

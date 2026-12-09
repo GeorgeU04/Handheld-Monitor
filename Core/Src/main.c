@@ -1,5 +1,7 @@
 #include "main.h"
 #include "BME280.h"
+#include "DS3231S.h"
+#include "I2C.h"
 #include "SPI.h"
 #include "ST7789.h"
 #include "Timer.h"
@@ -24,7 +26,7 @@ void clockInit(void) {
   SystemCoreClock = 16000000U;
 }
 
-void initPins(void) {
+void pinInit(void) {
   /*
    * Enable GPIO clocks
    */
@@ -62,6 +64,41 @@ void initPins(void) {
 
   GPIOA->AFR[1] &= ~GPIO_AFRH_AFSEL15; // Clear PA15 alternate function
   GPIOA->AFR[1] |= (0b0011 << GPIO_AFRH_AFSEL15_Pos); // Set PA15 AF3 USART2_RX
+
+  /*
+   * ============================================================
+   * I2C1
+   * ============================================================
+   *
+   */
+
+  /*
+   * PA9 - I2C1_SCL - AF4
+   */
+  GPIOA->MODER &= ~GPIO_MODER_MODER9;  // Clear PA9 mode
+  GPIOA->MODER |= GPIO_MODER_MODER9_1; // Set PA9 as alternate function
+
+  GPIOA->OTYPER &= ~GPIO_OTYPER_OT9;
+  GPIOA->OTYPER |= GPIO_OTYPER_OT9;       // Set PA9 as open drain
+  GPIOA->OSPEEDR |= GPIO_OSPEEDR_OSPEED9; // Set PA9 very high speed
+  GPIOA->PUPDR &= ~GPIO_PUPDR_PUPD9;      // Set PA9 no pull-up/down
+
+  GPIOA->AFR[1] &= ~GPIO_AFRH_AFSEL9; // Clear PA9 alternate function
+  GPIOA->AFR[1] |= (0b0100 << GPIO_AFRH_AFSEL9_Pos); // Set PA9 AF4 I2C1_SCL
+
+  /*
+   * PA10 - I2C1_SDA - AF4
+   */
+  GPIOA->MODER &= ~GPIO_MODER_MODER10;  // Clear PA10 mode
+  GPIOA->MODER |= GPIO_MODER_MODER10_1; // Set PA10 as alternate function
+
+  GPIOA->OTYPER &= ~GPIO_OTYPER_OT10;
+  GPIOA->OTYPER |= GPIO_OTYPER_OT10;       // Set PA10 as open drain
+  GPIOA->OSPEEDR |= GPIO_OSPEEDR_OSPEED10; // Set PA10 very high speed
+  GPIOA->PUPDR &= ~GPIO_PUPDR_PUPD10;      // Set PA10 no pull-up/down
+
+  GPIOA->AFR[1] &= ~GPIO_AFRH_AFSEL10; // Clear PA10 alternate function
+  GPIOA->AFR[1] |= (0b0100 << GPIO_AFRH_AFSEL10_Pos); // Set PA10 AF4 I2C1_SDA
 
   /*
    * ============================================================
@@ -169,15 +206,18 @@ void initPins(void) {
 }
 
 int main(void) {
-  initPins();
+  pinInit();
   clockInit();
   TIMER2Init();
   USART2Init(115200);
-  SPI1init();
+  SPI1Init();
+  I2C1Init();
 
   struct BME280 sensor = {0};
   struct ST7789 screen = {0};
   struct rectangle rect = {0};
+  uint8_t test[3] = {0};
+  I2C1Read(DS3231_ADDRESS, 0x04, test, 3);
   initST7789Screen(&screen, GPIOA, 11, GPIOA, 8, GPIOB, 1);
   ST7789setup(&screen);
   initBME280(&sensor, GPIOB, 0);

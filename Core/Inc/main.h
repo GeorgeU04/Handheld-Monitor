@@ -3,7 +3,7 @@
 
 #include "stm32l4xx.h"
 
-void initPins(void);
+void pinInit(void);
 
 #define LED_PIN 0U
 
