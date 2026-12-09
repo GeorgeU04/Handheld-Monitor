@@ -14,6 +14,9 @@ struct RTC_DS3231s {
   uint8_t day;
 };
 
+extern uint8_t days[][4];
+
+uint8_t *getDayString(uint8_t day);
 void setDay(uint8_t day);
 void readDateData(uint8_t *date);
 void setTime(uint8_t hours, uint8_t minutes, uint8_t seconds);

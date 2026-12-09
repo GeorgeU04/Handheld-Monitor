@@ -14,52 +14,58 @@ void I2C1Init(void) {
   I2C1->TIMINGR |= (17 << I2C_TIMINGR_SCLH_Pos); // Set SCL high period
   I2C1->TIMINGR &= ~(I2C_TIMINGR_SCLL_Msk);
   I2C1->TIMINGR |= (21 << I2C_TIMINGR_SCLL_Pos); // Set SCL low period
-  I2C1->CR2 |= I2C_CR2_AUTOEND; // Set auto end so stop is automatically sent
-                                // after N bytes
-  I2C1->CR1 |= I2C_CR1_PE;      // Enable I2C
+  I2C1->CR1 |= I2C_CR1_PE;                       // Enable I2C
 };
 
 void I2C1Read(uint8_t deviceAddress, uint8_t memAddress, uint8_t *data,
               size_t dataSize) {
-  I2C1->CR2 &= ~(I2C_CR2_NBYTES_Msk);
-  I2C1->CR2 |= ((dataSize + 1) << I2C_CR2_NBYTES_Pos); // Read N byte
-  I2C1->CR2 |= (1 << I2C_CR2_RD_WRN_Pos);              // Read transfer
-  I2C1->CR2 &= ~(I2C_CR2_SADD_Msk);
-  I2C1->CR2 |= (deviceAddress << I2C_CR2_SADD_Pos); // Set slave address
-  I2C1->CR2 |= (I2C_CR2_START);                     // Send start
+  // Write the register pointer
+  I2C1->CR2 = (1 << I2C_CR2_NBYTES_Pos) | (deviceAddress << I2C_CR2_SADD_Pos) |
+              I2C_CR2_START;
 
   while (!(I2C1->ISR & I2C_ISR_TXE)) // Wait for empty register
     ;
+
   I2C1->TXDR = memAddress;
+
+  while ((I2C1->ISR & I2C_ISR_TC) == 0)
+    ;
+
+  // Repeated start
+  I2C1->CR2 = (dataSize << I2C_CR2_NBYTES_Pos) |
+              (deviceAddress << I2C_CR2_SADD_Pos) | I2C_CR2_RD_WRN |
+              I2C_CR2_AUTOEND | I2C_CR2_START;
 
   for (size_t i = 0; i < dataSize; i++) {
     while (!(I2C1->ISR & I2C_ISR_RXNE)) // Wait for full register
       ;
     data[i] = I2C1->RXDR;
   }
+
+  while ((I2C1->ISR & I2C_ISR_STOPF) == 0)
+    ;
+  I2C1->ICR = I2C_ICR_STOPCF;
 }
 
-// device address is assumed to be shifted left by 1
-void I2CWrite(uint8_t deviceAddress, uint8_t memAddress, uint8_t *data,
-              size_t dataSize) {
-  I2C1->CR2 &= ~(I2C_CR2_NBYTES_Msk);
-  I2C1->CR2 |= ((dataSize + 1) << I2C_CR2_NBYTES_Pos); // Transmit N byte
-  I2C1->CR2 |= (0 << I2C_CR2_RD_WRN_Pos);              // Write transfer
-  I2C1->CR2 &= ~(I2C_CR2_SADD_Msk);
-  I2C1->CR2 |= (deviceAddress << I2C_CR2_SADD_Pos); // Set slave address
-  I2C1->CR2 |= (I2C_CR2_START);                     // Send start
+// Device address is assumed to be shifted left by 1
+void I2C1Write(uint8_t deviceAddress, uint8_t memAddress, uint8_t *data,
+               size_t dataSize) {
+  // Write the register pointer plus dataSize bytes
+  I2C1->CR2 = ((dataSize + 1) << I2C_CR2_NBYTES_Pos) |
+              (deviceAddress << I2C_CR2_SADD_Pos) | I2C_CR2_AUTOEND |
+              I2C_CR2_START;
 
-  while (!(I2C1->ISR & I2C_ISR_TXE)) // Wait for empty register
+  while ((I2C1->ISR & I2C_ISR_TXIS) == 0)
     ;
   I2C1->TXDR = memAddress;
 
   for (size_t i = 0; i < dataSize; i++) {
-    while (!(I2C1->ISR & I2C_ISR_TXE)) // Wait for empty register
+    while ((I2C1->ISR & I2C_ISR_TXIS) == 0)
       ;
     I2C1->TXDR = data[i];
   }
 
-  while (!(I2C1->ISR & I2C_ISR_TC))
+  while ((I2C1->ISR & I2C_ISR_STOPF) == 0)
     ;
-  I2C1->ISR |= I2C_ISR_TC;
+  I2C1->ICR = I2C_ICR_STOPCF;
 }
