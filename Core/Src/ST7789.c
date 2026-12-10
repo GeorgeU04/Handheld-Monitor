@@ -31,38 +31,38 @@ static void writeData(const struct ST7789 *screen, uint8_t data) {
 }
 
 void ST7789setup(const struct ST7789 *screen) {
-  writeCommand(screen, ST77XX_SWRESET);
+  writeCommand(screen, ST7789_SWRESET);
   delayMS(150);
 
-  writeCommand(screen, ST77XX_SLPOUT);
+  writeCommand(screen, ST7789_SLPOUT);
   delayMS(10);
 
-  writeCommand(screen, ST77XX_COLMOD);
+  writeCommand(screen, ST7789_COLMOD);
   writeData(screen, 0x55); // 16-bit color
   delayMS(10);
 
-  writeCommand(screen, ST77XX_MADCTL);
-  writeData(screen, ST77XX_MADCTL_RGB); // RGB order, default scan direction
+  writeCommand(screen, ST7789_MADCTL);
+  writeData(screen, ST7789_MADCTL_RGB); // RGB order, default scan direction
 
-  writeCommand(screen, ST77XX_CASET);
+  writeCommand(screen, ST7789_CASET);
   writeData(screen, 0x00);
   writeData(screen, 0); // XSTART = 0
   writeData(screen, (uint8_t)((ST7789_WIDTH - 1) >> 8));
   writeData(screen, (uint8_t)(ST7789_WIDTH - 1)); // XEND = 239
 
-  writeCommand(screen, ST77XX_RASET);
+  writeCommand(screen, ST7789_RASET);
   writeData(screen, 0x00);
   writeData(screen, 0); // YSTART = 0
   writeData(screen, (uint8_t)((ST7789_HEIGHT - 1) >> 8));
   writeData(screen, (uint8_t)(ST7789_HEIGHT - 1)); // YEND = 319
 
-  writeCommand(screen, ST77XX_INVON);
+  writeCommand(screen, ST7789_INVON);
   delayMS(10);
 
-  writeCommand(screen, ST77XX_NORON);
+  writeCommand(screen, ST7789_NORON);
   delayMS(10);
 
-  writeCommand(screen, ST77XX_DISPON);
+  writeCommand(screen, ST7789_DISPON);
   delayMS(10);
 }
 
@@ -72,13 +72,13 @@ void setCursorPosition(const struct ST7789 *screen, uint16_t x, uint16_t y) {
   if (y > ST7789_HEIGHT - 1)
     y = ST7789_HEIGHT - 1;
 
-  writeCommand(screen, ST77XX_CASET);
+  writeCommand(screen, ST7789_CASET);
   writeData(screen, (uint8_t)(x >> 8));
   writeData(screen, (uint8_t)x);
   writeData(screen, (uint8_t)((ST7789_WIDTH - 1) >> 8));
   writeData(screen, (uint8_t)(ST7789_WIDTH - 1));
 
-  writeCommand(screen, ST77XX_RASET);
+  writeCommand(screen, ST7789_RASET);
   writeData(screen, (uint8_t)(y >> 8));
   writeData(screen, (uint8_t)y);
   writeData(screen, (uint8_t)((ST7789_HEIGHT - 1) >> 8));
@@ -99,13 +99,13 @@ void setBoundCursor(const struct ST7789 *screen, uint16_t x1, uint16_t x2,
     x1 = x2;
   if (y1 > y2)
     y1 = y2;
-  writeCommand(screen, ST77XX_CASET);
+  writeCommand(screen, ST7789_CASET);
   writeData(screen, (uint8_t)(x1 >> 8));
   writeData(screen, (uint8_t)(x1));
   writeData(screen, (uint8_t)(x2 >> 8));
   writeData(screen, (uint8_t)(x2));
 
-  writeCommand(screen, ST77XX_RASET);
+  writeCommand(screen, ST7789_RASET);
   writeData(screen, (uint8_t)(y1 >> 8));
   writeData(screen, (uint8_t)(y1));
   writeData(screen, (uint8_t)(y2 >> 8));
@@ -114,7 +114,7 @@ void setBoundCursor(const struct ST7789 *screen, uint16_t x1, uint16_t x2,
 
 void fillSolid(const struct ST7789 *screen, uint16_t color) {
   setCursorPosition(screen, 0, 0);
-  writeCommand(screen, ST77XX_RAMWR);
+  writeCommand(screen, ST7789_RAMWR);
 
   screen->CSPort->BSRR = (1 << screen->CSPin << 16);
   screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data

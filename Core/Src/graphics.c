@@ -11,12 +11,12 @@
 // Also create structs for them to be easily manipulated
 
 uint16_t currentBackgroundColor =
-    ST77XX_WHITE; // White is default background color
+    ST7789_WHITE; // White is default background color
 
 void writeChar(const struct ST7789 *screen, uint8_t c, const struct font *font,
                uint16_t x, uint16_t y, uint16_t color) {
   setBoundCursor(screen, x, x + font->width - 1, y, y + font->height - 1);
-  writeCommand(screen, ST77XX_RAMWR);
+  writeCommand(screen, ST7789_RAMWR);
 
   screen->CSPort->BSRR = (1 << screen->CSPin << 16);
   screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
@@ -65,7 +65,7 @@ void setBackgroundColor(const struct ST7789 *screen, uint16_t backgroundColor) {
 void drawVerticalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
                       uint16_t length, uint16_t color) {
   setBoundCursor(screen, x, x, y, y + length - 1);
-  writeCommand(screen, ST77XX_RAMWR);
+  writeCommand(screen, ST7789_RAMWR);
   screen->CSPort->BSRR = (1 << screen->CSPin << 16);
   screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
   for (size_t i = 0; i < length; i++) {
@@ -78,7 +78,7 @@ void drawVerticalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
 void drawHorizontalLine(const struct ST7789 *screen, uint16_t x, uint16_t y,
                         uint16_t length, uint16_t color) {
   setBoundCursor(screen, x, x + length - 1, y, y);
-  writeCommand(screen, ST77XX_RAMWR);
+  writeCommand(screen, ST7789_RAMWR);
   screen->CSPort->BSRR = (1 << screen->CSPin << 16);
   screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
   for (size_t i = 0; i < length; i++) {
@@ -96,7 +96,7 @@ void drawHalfCircle(const struct ST7789 *screen, uint16_t x, uint16_t y,
     tempX = r * cos(i * (PI / 180)) + x;
     tempY = r * sin(i * (PI / 180)) + y;
     setCursorPosition(screen, tempX, tempY);
-    writeCommand(screen, ST77XX_RAMWR);
+    writeCommand(screen, ST7789_RAMWR);
     screen->CSPort->BSRR = (1 << screen->CSPin << 16);
     screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
     SPI1Transfer((uint8_t)(color >> 8));         // Send high byte
@@ -118,7 +118,7 @@ void drawBar(const struct ST7789 *screen, uint16_t x, uint16_t y,
 void drawBitmap(const struct ST7789 *screen, uint16_t x, uint16_t y,
                 uint16_t width, uint16_t height, const uint16_t *pixels) {
   setBoundCursor(screen, x, x + width - 1, y, y + height - 1);
-  writeCommand(screen, ST77XX_RAMWR);
+  writeCommand(screen, ST7789_RAMWR);
   screen->CSPort->BSRR = (1 << screen->CSPin << 16);
   screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
   for (size_t i = 0; i < width * height; i++) {
@@ -136,7 +136,7 @@ struct rectangle drawRectangle(const struct ST7789 *screen, uint16_t x,
   if (filled) {
     rectangle.filled = true;
     setBoundCursor(screen, x, x + width - 1, y, y + height - 1);
-    writeCommand(screen, ST77XX_RAMWR);
+    writeCommand(screen, ST7789_RAMWR);
     screen->CSPort->BSRR = (1 << screen->CSPin << 16);
     screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
     for (size_t i = 0; i < height * width; i++) {
@@ -161,7 +161,7 @@ void fillRectangle(const struct ST7789 *screen, struct rectangle *rectangle,
   rectangle->filled = true;
   setBoundCursor(screen, rectangle->x, rectangle->x + rectangle->width - 1,
                  rectangle->y, rectangle->y + rectangle->height - 1);
-  writeCommand(screen, ST77XX_RAMWR);
+  writeCommand(screen, ST7789_RAMWR);
   screen->CSPort->BSRR = (1 << screen->CSPin << 16);
   screen->DCPort->BSRR = (1 << screen->DCPin); // Set for data
   for (size_t i = 0; i < rectangle->height * rectangle->width; i++) {
