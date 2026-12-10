@@ -10,25 +10,32 @@ uint8_t *getDayString(uint8_t day) {
   return days[day - 1];
 }
 
-void setTime(uint8_t hours, uint8_t minutes, uint8_t seconds) {
+void setTime(uint8_t hours, uint8_t minutes, uint8_t seconds, uint8_t is12Mode,
+             uint8_t isPM) {
   uint8_t time[3];
 
   time[0] = ((seconds / 10) << 4) | (seconds % 10);
   time[1] = ((minutes / 10) << 4) | (minutes % 10);
-  time[2] = ((hours / 10) << 4) | (hours % 10);
+
+  if (is12Mode) {
+    time[2] =
+        ((is12Mode << 6) | (isPM << 5) | (hours / 10) << 4) | (hours % 10);
+  } else {
+    time[2] = ((hours / 10) << 4) | (hours % 10);
+  }
   I2C1Write(DS3231_ADDRESS, 0x00, time, 3);
 }
 
-void setDate(uint8_t day) {
+void setDay(uint8_t day) {
   day = ((day / 10) << 4) | (day % 10);
-  I2C1Write(DS3231_ADDRESS, 0x04, &day, 1);
+  I2C1Write(DS3231_ADDRESS, 0x03, &day, 1);
 }
 
-void readDateData(uint8_t *date) { I2C1Read(DS3231_ADDRESS, 0x04, date, 1); }
+void readDayData(uint8_t *day) { I2C1Read(DS3231_ADDRESS, 0x03, day, 1); }
 
 void readTimeData(uint8_t *time) { I2C1Read(DS3231_ADDRESS, 0x00, time, 4); }
 
-void parseTime(struct RTC_DS3231s *clock, uint8_t *time) {
+void parseTime(struct DS3231s *clock, uint8_t *time) {
   uint8_t seconds = 0;
   uint8_t minutes = 0;
   uint8_t hours = 0;

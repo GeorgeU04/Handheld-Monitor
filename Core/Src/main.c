@@ -215,6 +215,7 @@ int main(void) {
 
   struct BME280 sensor = {0};
   struct ST7789 screen = {0};
+  struct DS3231s clock = {0};
   struct rectangle rect = {0};
   uint8_t time[4] = {0};
   uint8_t day = 0;
@@ -222,18 +223,20 @@ int main(void) {
   ST7789setup(&screen);
   initBME280(&sensor, GPIOB, 0);
   setBackgroundColor(&screen, ST77XX_BLACK);
+  setDay(4);
   uint8_t buffer[128];
-  setTime(10, 13, 0);
-  //  drawBitmap(&screen, 0, 0, CLOUD_WIDTH, CLOUD_HEIGHT, peteBitmap);
-  //  rect = drawRectangle(&screen, 0, 0, 140, 140, false, ST77XX_CYAN);
-  //  fillRectangle(&screen, &rect, ST77XX_CYAN);
-  //   drawBar(&screen, 20, 260, 80, 10, ST77XX_CYAN);
-  //   drawHalfCircle(&screen, 100, 100, 20, ST77XX_CYAN, ROTATE_90);
+  //   drawBitmap(&screen, 0, 0, CLOUD_WIDTH, CLOUD_HEIGHT, peteBitmap);
+  //   rect = drawRectangle(&screen, 0, 0, 140, 140, false, ST77XX_CYAN);
+  //   fillRectangle(&screen, &rect, ST77XX_CYAN);
+  //    drawBar(&screen, 20, 260, 80, 10, ST77XX_CYAN);
+  //    drawHalfCircle(&screen, 100, 100, 20, ST77XX_CYAN, ROTATE_90);
   while (1) {
     readTimeData(time);
-    readDateData(&day);
-    snprintf((char *)buffer, sizeof(buffer), "%d:%d:%d %s\r\n", time[2],
-             time[1], time[0], getDayString(day));
+    readDayData(&day);
+    parseTime(&clock, time);
+    snprintf((char *)buffer, sizeof(buffer), "%d:%d:%d %s %s\r\n", clock.hours,
+             clock.minutes, clock.seconds, clock.isPM ? "PM" : "AM",
+             (char *)getDayString(clock.day));
     writeString(&screen, buffer, &largeFont, 0, 0, ST77XX_WHITE);
     readWeatherData(&sensor);
     snprintf((char *)buffer, sizeof(buffer), "%.02f C\r\n",
