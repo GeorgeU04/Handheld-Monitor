@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 void clockInit(void) {
   FLASH->ACR |= FLASH_ACR_PRFTEN | FLASH_ACR_ICEN;
@@ -222,7 +223,20 @@ int main(void) {
   ST7789setup(&screen);
   initBME280(&sensor, GPIOB, 0);
   setBackgroundColor(&screen, ST7789_BLACK);
+
   uint8_t buffer[128];
+  snprintf((char *)buffer, sizeof(buffer), "");
+  struct text timeText =
+      drawText(&screen, buffer, &largeFont, 0, 0, ST7789_WHITE);
+  struct text dateText =
+      drawText(&screen, buffer, &largeFont, 0, 20, ST7789_WHITE);
+  struct text temperatureText =
+      drawText(&screen, buffer, &largeFont, 0, 40, ST7789_WHITE);
+  struct text pressureText =
+      drawText(&screen, buffer, &largeFont, 0, 60, ST7789_WHITE);
+  struct text humidityText =
+      drawText(&screen, buffer, &largeFont, 0, 80, ST7789_WHITE);
+
   //   drawBitmap(&screen, 0, 0, CLOUD_WIDTH, CLOUD_HEIGHT, peteBitmap);
   //   rect = drawRectangle(&screen, 0, 0, 140, 140, false, ST7789_CYAN);
   //   fillRectangle(&screen, &rect, ST7789_CYAN);
@@ -231,26 +245,23 @@ int main(void) {
   while (1) {
     readData(data);
     parseData(&clock, data);
+    readWeatherData(&sensor);
     snprintf((char *)buffer, sizeof(buffer), "%02d:%02d:%02d %s %s\r\n",
              clock.hours, clock.minutes, clock.seconds,
              clock.isPM ? "PM" : "AM", (char *)getDayString(clock.day));
-    writeString(&screen, buffer, &largeFont, 0, 0, ST7789_WHITE);
+    updateText(&screen, &timeText, buffer, ST7789_WHITE);
     snprintf((char *)buffer, sizeof(buffer), "%02d/%02d/20%d\r\n", clock.month,
              clock.date, clock.year);
-    writeString(&screen, buffer, &largeFont, 0, 20, ST7789_WHITE);
-    readWeatherData(&sensor);
+    updateText(&screen, &dateText, buffer, ST7789_WHITE);
     snprintf((char *)buffer, sizeof(buffer), "%.02f C\r\n",
              sensor.data.temperature / 100.0f);
-    writeString(&screen, (const uint8_t *)buffer, &largeFont, 0, 170,
-                ST7789_WHITE);
+    updateText(&screen, &temperatureText, buffer, ST7789_WHITE);
     snprintf((char *)buffer, sizeof(buffer), "%.02f Pa\r\n",
              sensor.data.pressure / 256.0f / 100.0f);
-    writeString(&screen, (const uint8_t *)buffer, &largeFont, 0, 185,
-                ST7789_WHITE);
+    updateText(&screen, &pressureText, buffer, ST7789_WHITE);
     snprintf((char *)buffer, sizeof(buffer), "%.02f %%Rh\r\n",
              sensor.data.humidity / 1024.0f);
-    writeString(&screen, (const uint8_t *)buffer, &largeFont, 0, 200,
-                ST7789_WHITE);
+    updateText(&screen, &humidityText, buffer, ST7789_WHITE);
     delayMS(500);
   }
   return 0;

@@ -25,19 +25,27 @@ struct rectangle {
   bool filled;
 };
 
+struct text {
+  const struct font *font;
+  uint8_t *text;
+  uint16_t x;
+  uint16_t y;
+  uint16_t color;
+};
+
 void fillRectangle(const struct ST7789 *screen, struct rectangle *rectangle,
                    uint16_t color);
-
-void writeString(const struct ST7789 *screen, const uint8_t *str,
-                 const struct font *font, uint16_t x, uint16_t y,
-                 uint16_t color);
-
-void writeChar(const struct ST7789 *screen, uint8_t c, const struct font *font,
-               uint16_t x, uint16_t y, uint16_t color);
 
 struct rectangle drawRectangle(const struct ST7789 *screen, uint16_t x,
                                uint16_t y, uint16_t width, uint16_t height,
                                bool filled, uint16_t color);
+
+struct text drawText(const struct ST7789 *screen, uint8_t *text,
+                     const struct font *font, uint16_t x, uint16_t y,
+                     uint16_t color);
+
+void updateText(const struct ST7789 *screen, struct text *oldText,
+                uint8_t *newText, uint16_t color);
 
 void drawBitmap(const struct ST7789 *screen, uint16_t x, uint16_t y,
                 uint16_t width, uint16_t height, const uint16_t *pixels);

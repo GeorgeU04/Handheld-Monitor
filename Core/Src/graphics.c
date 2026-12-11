@@ -13,8 +13,9 @@
 uint16_t currentBackgroundColor =
     ST7789_WHITE; // White is default background color
 
-void writeChar(const struct ST7789 *screen, uint8_t c, const struct font *font,
-               uint16_t x, uint16_t y, uint16_t color) {
+static void writeChar(const struct ST7789 *screen, uint8_t c,
+                      const struct font *font, uint16_t x, uint16_t y,
+                      uint16_t color) {
   setBoundCursor(screen, x, x + font->width - 1, y, y + font->height - 1);
   writeCommand(screen, ST7789_RAMWR);
 
@@ -48,13 +49,26 @@ void writeChar(const struct ST7789 *screen, uint8_t c, const struct font *font,
   screen->CSPort->BSRR = (1 << screen->CSPin);
 };
 
-void writeString(const struct ST7789 *screen, const uint8_t *str,
-                 const struct font *font, uint16_t x, uint16_t y,
-                 uint16_t color) {
+static void writeString(const struct ST7789 *screen, const uint8_t *str,
+                        const struct font *font, uint16_t x, uint16_t y,
+                        uint16_t color) {
   while (*str) {
     writeChar(screen, *str++, font, x, y, color);
     x += font->width;
   }
+}
+
+struct text drawText(const struct ST7789 *screen, uint8_t *text,
+                     const struct font *font, uint16_t x, uint16_t y,
+                     uint16_t color) {
+  struct text t = {.text = text, .font = font, .color = color, .x = x, .y = y};
+  writeString(screen, text, font, x, y, color);
+  return t;
+}
+
+void updateText(const struct ST7789 *screen, struct text *oldText,
+                uint8_t *newText, uint16_t color) {
+  writeString(screen, newText, oldText->font, oldText->x, oldText->y, color);
 }
 
 void setBackgroundColor(const struct ST7789 *screen, uint16_t backgroundColor) {
