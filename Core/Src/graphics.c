@@ -287,56 +287,6 @@ struct rectangle drawRectangle(const struct ST7789 *screen, uint16_t x,
   return rectangle;
 }
 
-void fillCircle(const struct ST7789 *screen, int16_t cx, int16_t cy,
-                int16_t radius, uint16_t color) {
-  if (radius < 0)
-    return;
-
-  for (int16_t row = (int16_t)(cy - radius); row <= (int16_t)(cy + radius);
-       row++) {
-    if (row < 0 || row >= (int16_t)ST7789_HEIGHT)
-      continue;
-
-    int16_t dy = (int16_t)(row - cy);
-    int32_t inside = (int32_t)radius * radius - (int32_t)dy * dy;
-    if (inside < 0)
-      continue;
-
-    int16_t dx = (int16_t)(sqrt((double)inside) + 0.5);
-    int16_t x0 = (int16_t)(cx - dx);
-    int16_t x1 = (int16_t)(cx + dx);
-    if (x1 < 0 || x0 >= (int16_t)ST7789_WIDTH)
-      continue;
-    if (x0 < 0)
-      x0 = 0;
-    if (x1 >= (int16_t)ST7789_WIDTH)
-      x1 = (int16_t)ST7789_WIDTH - 1;
-
-    drawHorizontalLine(screen, (uint16_t)x0, (uint16_t)row,
-                       (uint16_t)(x1 - x0 + 1), color);
-  }
-}
-
-void fillRoundRect(const struct ST7789 *screen, uint16_t x, uint16_t y,
-                   uint16_t width, uint16_t height, uint16_t color) {
-  if (width == 0 || height < 2)
-    return;
-
-  uint16_t radius = height / 2;
-  if (width <= height) {
-    fillCircle(screen, (int16_t)(x + width / 2), (int16_t)(y + radius),
-               (int16_t)radius, color);
-    return;
-  }
-
-  drawRectangle(screen, (uint16_t)(x + radius), y,
-                (uint16_t)(width - (2 * radius)), height, true, color);
-  fillCircle(screen, (int16_t)(x + radius), (int16_t)(y + radius),
-             (int16_t)radius, color);
-  fillCircle(screen, (int16_t)(x + width - radius), (int16_t)(y + radius),
-             (int16_t)radius, color);
-}
-
 void fillRectangle(const struct ST7789 *screen, struct rectangle *rectangle,
                    uint16_t color) {
   if (rectangle->filled)
