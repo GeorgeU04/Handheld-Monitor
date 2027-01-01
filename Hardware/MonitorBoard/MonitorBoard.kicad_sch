@@ -41,7 +41,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "BC2032-E2:MPD_BC2032-E2"
+			(property "Footprint" "MonitorBoard:MPD_BC2032-E2"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7379,7 +7379,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 129.54) (xy 247.65 137.16)
+			(xy 247.65 133.35) (xy 247.65 137.16)
 		)
 		(stroke
 			(width 0)
@@ -7817,15 +7817,83 @@
 		)
 		(uuid "274c3f85-1886-44e4-b441-67ef834b5172")
 	)
-	(label "VOUT"
+	(symbol
+		(lib_id "power:+3.3V")
 		(at 229.87 31.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f0a475aa-1e29-5386-b7dd-ea9737c97a82")
+		(property "Reference" "#PWR051"
+			(at 229.87 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left bottom)
 		)
-		(uuid "34c51db9-f680-435b-b40b-c9a35d62b1c2")
+		(property "Value" "+3.3V"
+			(at 229.87 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 229.87 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 229.87 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e27b3cf1-7dcc-5798-8b26-883944ecd888")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "ST7789_BL"
 		(at 139.7 68.58 0)
@@ -7877,15 +7945,83 @@
 		)
 		(uuid "4c8f614b-a79e-4769-8a18-b62afd3d1b82")
 	)
-	(label "VOUT"
+	(symbol
+		(lib_id "power:+3.3V")
 		(at 210.82 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cb068fae-4bd0-5d27-b617-d0cbd58bf61c")
+		(property "Reference" "#PWR052"
+			(at 210.82 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left bottom)
 		)
-		(uuid "4e342917-23b5-4853-9f6a-24c4a0af8ed8")
+		(property "Value" "+3.3V"
+			(at 210.82 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 210.82 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee3c7ebd-8091-50e4-bda0-3b41075c2557")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "I2C1_SDA"
 		(at 260.35 107.95 0)
@@ -7897,15 +8033,83 @@
 		)
 		(uuid "4e4812e0-7696-4eb5-b64c-b2cfb73a0a91")
 	)
-	(label "VOUT"
+	(symbol
+		(lib_id "power:+3.3V")
 		(at 217.17 31.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "26430ce6-ebae-5f90-b5bd-3995aee68e48")
+		(property "Reference" "#PWR053"
+			(at 217.17 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left bottom)
 		)
-		(uuid "528e79ae-3c53-4ef2-8652-5edd4745fede")
+		(property "Value" "+3.3V"
+			(at 217.17 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 217.17 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 217.17 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5ff28e91-ce29-50cd-997f-387353f640ab")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "I2C1_SCL"
 		(at 139.7 76.2 0)
@@ -7987,15 +8191,83 @@
 		)
 		(uuid "7b18a574-fa44-4ddd-9e39-b5ce9fadb8cf")
 	)
-	(label "VOUT"
-		(at 234.95 54.61 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 234.95 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5d4f0b1d-8b76-52f4-bf30-f1093a8a0d55")
+		(property "Reference" "#PWR054"
+			(at 234.95 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right bottom)
 		)
-		(uuid "7b22f102-db55-4d56-afea-a153629ae232")
+		(property "Value" "+3.3V"
+			(at 234.95 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.95 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 234.95 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "530d969d-890f-507b-b901-c18691b50ec7")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "EN"
 		(at 152.4 181.61 0)
@@ -8117,15 +8389,83 @@
 		)
 		(uuid "a93c430e-8590-406e-b62a-1ce81d77a72b")
 	)
-	(label "VOUT"
-		(at 247.65 129.54 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 247.65 133.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c7288f5d-7d12-5540-854d-60b1a2a76315")
+		(property "Reference" "#PWR055"
+			(at 247.65 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right bottom)
 		)
-		(uuid "aa42e561-7c07-49a5-97ef-71abfa6b1a21")
+		(property "Value" "+3.3V"
+			(at 247.65 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 247.65 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 247.65 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 247.65 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e917548c-1549-5034-a025-bd3aa80ae87c")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "I2C1_SCL"
 		(at 247.65 107.95 180)
@@ -8137,25 +8477,83 @@
 		)
 		(uuid "acbdd26b-654e-4a64-abef-3f28c85eaf18")
 	)
-	(label "VOUT"
-		(at 161.29 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "af1b7856-77fc-404b-bbec-c958f484e5b8")
-	)
-	(label "VOUT"
+	(symbol
+		(lib_id "power:+3.3V")
 		(at 176.53 73.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a8d04bc9-229a-5d8e-bbc6-c30c7012be8b")
+		(property "Reference" "#PWR056"
+			(at 176.53 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right bottom)
 		)
-		(uuid "b0fe50d0-fe89-4197-ae4a-6f9e3ef8767b")
+		(property "Value" "+3.3V"
+			(at 176.53 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 176.53 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 176.53 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "892b439c-b1b3-51a9-9734-6e54f80dcab7")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "VBAT_RTC"
 		(at 250.19 129.54 0)
@@ -8277,15 +8675,83 @@
 		)
 		(uuid "e847af10-f60d-4548-9517-ed9d11a4aded")
 	)
-	(label "VOUT"
+	(symbol
+		(lib_id "power:+3.3V")
 		(at 165.1 73.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5a537ce7-4d0f-584d-a54a-25790e2131e7")
+		(property "Reference" "#PWR057"
+			(at 165.1 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right bottom)
 		)
-		(uuid "ebfc74a8-c833-4e73-a878-1ff84b621dbe")
+		(property "Value" "+3.3V"
+			(at 165.1 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 165.1 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0a869532-f688-5e03-938f-93b7ffd76ca0")
+		)
+		(instances
+			(project "MonitorBoard"
+				(path "/19f38701-0a45-494d-ad1d-467afdb75e27"
+					(reference "#PWR057")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "SPI1_MISO"
 		(at 245.11 39.37 90)
@@ -8296,16 +8762,6 @@
 			(justify left bottom)
 		)
 		(uuid "f07b7890-efda-4ebd-b54c-fe02687d9e37")
-	)
-	(label "LIPO-"
-		(at 21.59 184.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f46a61a3-aaf2-49a6-a066-e1088106d5c3")
 	)
 	(label "NRST"
 		(at 156.21 81.28 180)
@@ -10164,7 +10620,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPDT_PCM12"
+		(property "Footprint" "MonitorBoard:SW_SPDT_PCM12"
 			(at 147.32 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -10333,7 +10789,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_Micro-B_Wuerth_629105150521"
+		(property "Footprint" "MonitorBoard:USB_Micro-B_Wuerth_629105150521"
 			(at 26.67 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -12406,7 +12862,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPDT_PCM12"
+		(property "Footprint" "MonitorBoard:SW_SPDT_PCM12"
 			(at 96.52 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -13626,7 +14082,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Footprints:MPD_BC2032-E2"
+		(property "Footprint" "MonitorBoard:MPD_BC2032-E2"
 			(at 208.28 149.86 0)
 			(hide yes)
 			(show_name no)
