@@ -1,0 +1,31 @@
+Drill report for MonitorBoard.kicad_pcb
+Created on 2027-01-01T22:12:20
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  B.Cu                      back
+
+
+Drill file 'MonitorBoard-PTH-drl.gbr' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (79 holes))
+    T2  0.550mm  0.0217"  (2 holes)  (with 2 slots)
+    T3  0.800mm  0.0315"  (2 holes)  (with 2 slots)
+    T4  0.850mm  0.0335"  (2 holes)  (with 2 slots)
+    T5  1.000mm  0.0394"  (17 holes))
+
+    Total plated holes count 102
+
+
+Drill file 'MonitorBoard-NPTH-drl.gbr' contains
+    unplated through holes:
+    =============================================================
+    T1  0.800mm  0.0315"  (2 holes))
+    T2  0.900mm  0.0354"  (4 holes))
+    T3  2.200mm  0.0866"  (4 holes))
+
+    Total unplated holes count 10
